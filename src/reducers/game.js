@@ -1,45 +1,45 @@
 
-import Chess from 'chess'
-
-function handleClick(state, square) {
-    const selectedSquare = state.client.game.board.getSquare(square);
-    const currentSide = state.client.game.getCurrentSide();
-
-    if(state.selectedSquare===square)
-        return {
-            client: state.client,
-            selectedSquare: null
-        };
-    if(selectedSquare.piece
-            && selectedSquare.piece.side === currentSide)
-        return {
-            client: state.client,
-            selectedSquare: square
-        };
-    try {
-        state.client.move(state.selectedSquare, selectedSquare.file + selectedSquare.rank)
-        return {
-            client: state.client,
-            selectedSquare: null
-        }
-    } catch (error) {
-        if(!error.includes("Move is invalid"))
-            throw error
-    }
-
-    return state;
-}
+import { createReducer } from '@reduxjs/toolkit';
+import { Chess } from 'chess.js';
+import { clickSquare } from '../actions';
 
 const initialState = {
-    client: Chess.createSimple(), 
+    fen: new Chess().fen(),
     selectedSquare: null
 };
 
-export default (state = initialState, action) => {
-    switch(action.type) {
-        case 'CLICK_SQUARE':
-            return handleClick(state, action.square);
-        default:
-            return state;
-    }
-}
+export default createReducer(initialState, builder => {
+    builder.addCase(clickSquare, (state, action) => {
+        const square = action.payload;
+        const chess = new Chess(state.fen);
+
+        if (state.selectedSquare === square) {
+            state.selectedSquare = null;
+            return;
+        }
+
+        const targetPiece = chess.get(square);
+        if (targetPiece && targetPiece.color === chess.turn()) {
+            state.selectedSquare = square;
+            return;
+        }
+
+        if (!state.selectedSquare) {
+            return;
+        }
+
+        const move = chess.moves({ square: state.selectedSquare, verbose: true })
+            .find(candidate => candidate.to === square);
+        if (!move) {
+            return;
+        }
+
+        chess.move({
+            from: state.selectedSquare,
+            to: square,
+            ...(move.promotion ? { promotion: 'q' } : {})
+        });
+        state.fen = chess.fen();
+        state.selectedSquare = null;
+    });
+});

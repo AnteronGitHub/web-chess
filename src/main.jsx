@@ -1,15 +1,14 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';
-import { createStore } from 'redux';
+import { configureStore } from '@reduxjs/toolkit';
 import game from './reducers/game';
 import GameContainer from './containers/GameContainer';
 
-let store = createStore(game)
+const store = configureStore({ reducer: game });
 
-ReactDOM.render(
+createRoot(document.getElementById('root')).render(
     <Provider store={store}>
         <GameContainer />
-    </Provider>, 
-    document.getElementById('root')
+    </Provider>
 );

@@ -15,8 +15,8 @@ export default class Game extends Component {
         return <div className="chess-game">
                 <h4>The game is penguin chess</h4>
                 <div>{this.printState()}</div>
-                <Board 
-                    squares={this.props.status.board.squares} 
+                <Board
+                    squares={this.props.status.board}
                     selected={this.props.selected} 
                     threatenedSquares={this.props.threatenedSquares}
                     handleClick={this.props.handleClick} />

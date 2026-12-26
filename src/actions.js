@@ -1,7 +1,4 @@
 
-export const clickSquare = square => {
-    return {
-        type: 'CLICK_SQUARE',
-        square
-    }
-}
+import { createAction } from '@reduxjs/toolkit';
+
+export const clickSquare = createAction('game/clickSquare');
