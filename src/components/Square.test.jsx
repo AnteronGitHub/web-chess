@@ -1,3 +1,5 @@
+// SPDX-FileContributor: GitHub Copilot (AI-generated)
+
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import Square from './Square.jsx';

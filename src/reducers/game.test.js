@@ -1,3 +1,5 @@
+// SPDX-FileContributor: GitHub Copilot (AI-generated)
+
 import { describe, expect, it } from 'vitest';
 import { Chess } from 'chess.js';
 import { clickSquare } from '../actions';

@@ -1,3 +1,5 @@
+// SPDX-FileContributor: GitHub Copilot (AI-generated)
+
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
